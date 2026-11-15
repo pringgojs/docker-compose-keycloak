@@ -54,9 +54,17 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>${msg("loginTitle",(realm.displayName!'GO'))}</title>
 
+    <#--
+      ?v=assetVersion WAJIB. Segmen versi di url.resourcesPath (mis.
+      /resources/nqbt5/) TIDAK berubah saat image di-rebuild, sementara
+      Cloudflare menyimpan berkas ini 30 hari. Tanpa penanda ini, deploy
+      15 Nov 2026 menyajikan HTML baru dengan CSS lama — tata letak runtuh di
+      ponsel warga. Naikkan assetVersion di theme.properties setiap kali
+      styles.css berubah.
+    -->
     <#if properties.styles?has_content>
       <#list properties.styles?split(' ') as style>
-        <link href="${url.resourcesPath}/${style}" rel="stylesheet" />
+        <link href="${url.resourcesPath}/${style}?v=${properties.assetVersion!'1'}" rel="stylesheet" />
       </#list>
     </#if>
 
