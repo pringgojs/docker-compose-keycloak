@@ -13,7 +13,7 @@
  * Output: preview/*.html (+ index.html sebagai daftar isi)
  *
  * =============================================================================
- * ACUAN DESAIN: MOCKUP PRAMANA, bukan tafsir bebas design system.
+ * ACUAN DESAIN: MOCKUP GO, bukan tafsir bebas design system.
  * -----------------------------------------------------------------------------
  * Markup di bawah mengikuti ponorogo-super-apps/mockup/src/screens/*.jsx.
  *
@@ -50,7 +50,7 @@
  * CATATAN LAIN:
  * - Ini BUKAN FreeMarker renderer, melainkan REPLIKA VISUAL supaya desain bisa
  *   dinilai sebelum ada yang di-deploy.
- * - Dark mode SENGAJA TIDAK dipakai: mockup PRAMANA hanya punya mode terang,
+ * - Dark mode SENGAJA TIDAK dipakai: mockup GO hanya punya mode terang,
  *   dan halaman masuk berlatar marun sudah gelap dengan sendirinya.
  * - Semua ikon SVG Lucide inline, sama seperti mockup. Dilarang emoji.
  * - Semua teks Bahasa Indonesia, menyapa "Sedulur".
@@ -62,26 +62,18 @@ const DIR = __dirname;
 const RES = "../login/resources";
 
 // =============================================================================
-// LOGO — path SVG asli dari mockup/src/components/Logo.jsx
+// LOGO — path GO resmi (aset/logo/go-logo.svg di repo GO)
 // =============================================================================
-function logoMark(size = 54) {
-  const id = `pg-${size}`;
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="Logo Pramana">
-  <defs>
-    <linearGradient id="${id}-emas" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f9d947"/><stop offset="100%" stop-color="#c68407"/>
-    </linearGradient>
-    <linearGradient id="${id}-marun" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#a32c2c"/><stop offset="100%" stop-color="#7a1f1f"/>
-    </linearGradient>
-  </defs>
-  <path d="M32 6C20 6 10 16 8 30c0 0 6-4 10-4s7 3 7 3-2-9 2-14 5-9 5-9z" fill="url(#${id}-emas)" opacity=".55"/>
-  <path d="M32 6c12 0 22 10 24 24 0 0-6-4-10-4s-7 3-7 3 2-9-2-14-5-9-5-9z" fill="url(#${id}-emas)" opacity=".55"/>
-  <path d="M32 8c-8 0-15 8-16 20 0 0 4-3 7-3s5 2 5 2-1-8 1-12 3-7 3-7z" fill="url(#${id}-emas)" opacity=".8"/>
-  <path d="M32 8c8 0 15 8 16 20 0 0-4-3-7-3s-5 2-5 2 1-8-1-12-3-7-3-7z" fill="url(#${id}-emas)" opacity=".8"/>
-  <path d="M32 7c-3 0-5 6-5 14s2 12 5 12 5-4 5-12-2-14-5-14z" fill="url(#${id}-emas)"/>
-  <path d="M14 34c0 12 8 22 18 24 10-2 18-12 18-24 0 0-7 5-18 5s-18-5-18-5z" fill="url(#${id}-marun)"/>
-  <circle cx="32" cy="43" r="5" fill="#f9d947"/><circle cx="32" cy="43" r="2.2" fill="#7a1f1f"/>
+function logoMark(size = 54, cls = "") {
+  // Logo GO resmi — path dari aset/logo/go-logo.svg di repo GO.
+  // Bila logo diperbarui, SALIN ULANG path dari sana; jangan menggambar ulang.
+  // Warna mengikuti `currentColor`, jadi induknya yang menentukan:
+  // di layar marun beri class teks putih, di layar terang beri warna marun.
+  const w = Math.round(size * (591 / 358));
+  return `<svg${cls ? ` class="${cls}"` : ""} width="${w}" height="${size}" viewBox="0 0 591 358" role="img" aria-label="Logo GO">
+  <g transform="translate(0,358) scale(0.1,-0.1)" fill="currentColor" stroke="none">
+    <path d="M4145 3190 c-491 -59 -921 -353 -1157 -790 -59 -110 -72 -152 -58 -195 14 -42 60 -75 105 -75 53 0 82 29 136 134 130 257 314 442 564 569 184 94 365 137 569 137 144 0 221 -11 339 -45 170 -49 331 -142 460 -265 152 -145 251 -297 310 -478 50 -153 60 -233 55 -419 -6 -190 -32 -302 -108 -461 -169 -355 -476 -594 -842 -658 -125 -22 -341 -14 -450 15 -263 72 -509 248 -664 476 -66 97 -83 127 -194 340 -41 77 -90 163 -110 190 -90 122 -226 215 -365 250 -63 15 -133 17 -672 17 l-603 -1 -59 -26 c-67 -30 -109 -70 -143 -135 -20 -38 -23 -60 -23 -145 0 -89 3 -106 27 -150 33 -64 81 -112 138 -139 44 -20 61 -21 555 -26 480 -5 512 -6 538 -24 42 -29 61 -72 61 -141 -2 -192 -253 -425 -535 -496 -106 -26 -452 -38 -605 -20 -296 35 -539 173 -735 419 -194 243 -281 576 -235 899 71 505 464 903 960 972 48 7 291 11 629 11 534 0 553 1 585 20 61 37 68 122 14 171 l-30 27 -363 6 c-200 4 -483 3 -629 -2 -237 -9 -276 -13 -370 -37 -402 -104 -717 -370 -901 -760 -89 -190 -123 -349 -123 -580 -1 -173 17 -282 71 -443 72 -214 219 -447 364 -575 190 -167 349 -257 546 -309 117 -31 120 -31 423 -35 282 -4 313 -3 410 17 127 26 277 87 379 153 245 160 407 451 361 649 -34 144 -122 244 -250 282 -46 14 -122 16 -532 16 -491 0 -506 1 -535 39 -22 29 -16 89 12 117 l25 25 602 -3 603 -3 66 -31 c124 -59 177 -123 299 -365 96 -190 139 -263 211 -358 153 -204 362 -365 590 -456 144 -58 241 -76 439 -82 153 -4 188 -2 279 17 562 115 956 521 1083 1115 29 133 31 387 5 518 -86 427 -367 802 -743 990 -95 48 -256 103 -356 122 -99 19 -325 27 -423 15z"/>
+  </g>
 </svg>`;
 }
 
@@ -228,10 +220,10 @@ dibuat.push([
     `        <div class="flex flex-1 flex-col px-6 pb-8 pt-20">
           <div class="flex flex-1 flex-col items-center justify-center text-center">
             <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/10 ring-1 ring-white/20">
-              ${logoMark(54)}
+              ${logoMark(54, "text-white")}
             </div>
-            <h1 class="mt-5 text-2xl font-extrabold tracking-tight text-white">PRAMANA</h1>
-            <p class="mt-1 text-[11px] font-semibold text-emas-300">Ponorogo Berdaya</p>
+            <h1 class="mt-5 text-2xl font-extrabold tracking-tight text-white">GO</h1>
+            <p class="mt-1 text-[11px] font-semibold text-emas-300">Satu Aplikasi, Semua Layanan</p>
             <p class="mt-5 max-w-60 text-[11px] leading-relaxed text-marun-200">
               Satu aplikasi untuk semua layanan Pemerintah Kabupaten Ponorogo
             </p>
@@ -307,9 +299,9 @@ dibuat.push([
     `        <div class="flex flex-1 flex-col px-6 pb-8 pt-16">
           <div class="flex flex-col items-center text-center">
             <div class="flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10 ring-1 ring-white/20">
-              ${logoMark(42)}
+              ${logoMark(42, "text-white")}
             </div>
-            <h1 class="mt-4 text-xl font-extrabold tracking-tight text-white">Masuk ke PRAMANA</h1>
+            <h1 class="mt-4 text-xl font-extrabold tracking-tight text-white">Masuk ke GO</h1>
             <p class="mt-1.5 text-[11px] leading-relaxed text-marun-200">
               Layanan Pemerintah Kabupaten Ponorogo
             </p>
@@ -376,6 +368,149 @@ dibuat.push([
   ),
   "Masuk (Keycloak)",
   "Halaman Keycloak sungguhan — tampil di Custom Tabs, tanpa \"Lanjut tanpa masuk\"",
+]);
+
+// =============================================================================
+// 1b. MASUK KHUSUS GOOGLE (usulan 15 Nov 2026) — mengikuti mockup Login.jsx
+//
+// Permintaan: tampilan seperti mockup, "Masuk dengan Nomor HP" disembunyikan,
+// login PENUH lewat Google. Form email/kata sandi, passkey, dan "Daftar
+// sekarang" tidak dirender.
+//
+// Dua varian karena "Lanjut tanpa masuk" butuh keputusan:
+//   A — tanpa "Lanjut tanpa masuk" (bisa langsung dipasang)
+//   B — dengan "Lanjut tanpa masuk": tautan ke deep link aplikasi
+//       (mis. id.go.ponorogo.superapps://guest) yang menutup Custom Tabs dan
+//       membuka aplikasi sebagai tamu. Butuh penanganan di sisi Flutter.
+// =============================================================================
+function loginGoogle(denganTamu) {
+  return `        <div class="flex flex-1 flex-col px-6 pb-8 pt-20">
+          <div class="flex flex-1 flex-col items-center justify-center text-center">
+            <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/10 ring-1 ring-white/20">
+              ${logoMark(30, "text-white")}
+            </div>
+            <h1 class="mt-5 text-2xl font-extrabold tracking-tight text-white">GO</h1>
+            <p class="mt-1 text-[11px] font-semibold text-emas-300">Ponorogo dalam Genggaman</p>
+            <p class="mt-5 max-w-60 text-[11px] leading-relaxed text-marun-200">
+              Layanan Pemerintah Kabupaten Ponorogo, sedekat genggaman tangan
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-white py-3.5 shadow-lg">
+              ${LOGO_GOOGLE(18)}
+              <span class="text-[13px] font-bold text-zinc-800">Masuk dengan Google</span>
+            </button>
+${denganTamu ? `
+            <div class="flex items-center gap-3 py-1.5">
+              <span class="h-px flex-1 bg-white/15"></span>
+              <span class="text-[9.5px] font-semibold text-marun-300">atau</span>
+              <span class="h-px flex-1 bg-white/15"></span>
+            </div>
+
+            <button class="flex w-full items-center justify-center gap-1.5 py-2">
+              <span class="text-[11.5px] font-bold text-emas-300">Lanjut tanpa masuk</span>
+              <span class="text-emas-300">${ICON.chevronRight(13)}</span>
+            </button>
+            <p class="text-center text-[9.5px] leading-relaxed text-marun-300">
+              Sedulur tetap bisa melihat berita, CCTV, WiFi, dan lowongan kerja.
+              <br />
+              Untuk membuat laporan &amp; cek pajak, perlu masuk.
+            </p>` : ""}
+          </div>
+
+          <div class="mt-6 flex gap-2 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+            <span class="mt-0.5 shrink-0 text-emas-300">${ICON.shieldCheck(14)}</span>
+            <p class="text-[9px] leading-relaxed text-marun-200">
+              Data Sedulur dilindungi sesuai <b class="text-white">UU No. 27 Tahun 2022</b> tentang
+              Pelindungan Data Pribadi. Dengan masuk, Sedulur menyetujui
+              <span class="underline">Ketentuan Layanan</span> dan
+              <span class="underline">Kebijakan Privasi</span>.
+            </p>
+          </div>
+        </div>`;
+}
+
+// Varian PUTIH (permintaan 15 Nov 2026: "warna putih aja biar clean").
+// Marun tinggal sebagai aksen: kotak logo, tagline, tautan. Kotak privasi
+// bg-zinc-50 + ring-zinc-200 justru terbaca di atas putih (lihat catatan
+// privasiTerang di atas).
+function loginGooglePutih(denganTamu) {
+  return `        <div class="flex flex-1 flex-col bg-white px-6 pb-8 pt-20">
+          <div class="flex flex-1 flex-col items-center justify-center text-center">
+            <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-marun-700 shadow-lg shadow-marun-700/25">
+              ${logoMark(30, "text-white")}
+            </div>
+            <h1 class="mt-5 text-2xl font-extrabold tracking-tight text-zinc-900">GO</h1>
+            <p class="mt-1 text-[11px] font-semibold text-marun-700">Ponorogo dalam Genggaman</p>
+            <p class="mt-5 max-w-60 text-[11px] leading-relaxed text-zinc-500">
+              Layanan Pemerintah Kabupaten Ponorogo, sedekat genggaman tangan
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-white py-3.5 shadow-sm ring-1 ring-zinc-200 transition hover:bg-zinc-50">
+              ${LOGO_GOOGLE(18)}
+              <span class="text-[13px] font-bold text-zinc-800">Masuk dengan Google</span>
+            </button>
+${denganTamu ? `
+            <div class="flex items-center gap-3 py-1.5">
+              <span class="h-px flex-1 bg-zinc-200"></span>
+              <span class="text-[9.5px] font-semibold text-zinc-400">atau</span>
+              <span class="h-px flex-1 bg-zinc-200"></span>
+            </div>
+
+            <button class="flex w-full items-center justify-center gap-1.5 py-2">
+              <span class="text-[11.5px] font-bold text-marun-700">Lanjut tanpa masuk</span>
+              <span class="text-marun-700">${ICON.chevronRight(13)}</span>
+            </button>
+            <p class="text-center text-[9.5px] leading-relaxed text-zinc-400">
+              Sedulur tetap bisa melihat berita, CCTV, WiFi, dan lowongan kerja.
+              <br />
+              Untuk membuat laporan &amp; cek pajak, perlu masuk.
+            </p>` : ""}
+          </div>
+
+          <div class="mt-6 flex gap-2 rounded-xl bg-zinc-50 p-3 ring-1 ring-zinc-200">
+            <span class="mt-0.5 shrink-0 text-zinc-500">${ICON.shieldCheck(14)}</span>
+            <p class="text-[9px] leading-relaxed text-zinc-500">
+              Data Sedulur dilindungi sesuai <b class="text-zinc-700">UU No. 27 Tahun 2022</b> tentang
+              Pelindungan Data Pribadi. Dengan masuk, Sedulur menyetujui
+              <span class="underline">Ketentuan Layanan</span> dan
+              <span class="underline">Kebijakan Privasi</span>.
+            </p>
+          </div>
+        </div>`;
+}
+
+dibuat.push([
+  halaman("login-google-putih-a.html", "Masuk khusus Google — putih A",
+    loginGooglePutih(false), { latar: "bg-white" }),
+  "Masuk khusus Google — PUTIH A (usulan)",
+  "Latar putih bersih, marun hanya aksen. Hanya Google.",
+]);
+
+dibuat.push([
+  halaman("login-google-putih-b.html", "Masuk khusus Google — putih B",
+    loginGooglePutih(true), { latar: "bg-white" }),
+  "Masuk khusus Google — PUTIH B (usulan)",
+  "Putih + \"Lanjut tanpa masuk\" — butuh deep link tamu di aplikasi Flutter",
+]);
+
+dibuat.push([
+  halaman("login-google-a.html", "Masuk khusus Google — A",
+    loginGoogle(false),
+    { latar: "bg-gradient-to-b from-marun-900 via-marun-800 to-marun-900" }),
+  "Masuk khusus Google — A (usulan)",
+  "Seperti mockup, hanya Google. Tanpa nomor HP, email, passkey, daftar.",
+]);
+
+dibuat.push([
+  halaman("login-google-b.html", "Masuk khusus Google — B",
+    loginGoogle(true),
+    { latar: "bg-gradient-to-b from-marun-900 via-marun-800 to-marun-900" }),
+  "Masuk khusus Google — B (usulan)",
+  "Seperti A + \"Lanjut tanpa masuk\" — butuh deep link tamu di aplikasi Flutter",
 ]);
 
 // =============================================================================
@@ -691,7 +826,7 @@ fs.writeFileSync(
 <body class="min-h-screen bg-zinc-100 py-10 px-4 font-sans">
   <div class="mx-auto max-w-3xl">
     <div class="flex items-center gap-3">
-      ${logoMark(44)}
+      ${logoMark(44, "text-marun-700")}
       <div>
         <h1 class="text-xl font-extrabold tracking-tight text-zinc-900">Preview theme <span class="text-marun-700">pramana-citizen</span></h1>
         <p class="text-[11px] font-semibold text-marun-600">Halaman masuk &amp; daftar warga · realm ponorogo-citizen</p>
@@ -701,7 +836,7 @@ fs.writeFileSync(
     <div class="mt-4 flex gap-2.5 rounded-xl bg-sky-50 p-3.5 ring-1 ring-sky-100">
       <span class="mt-0.5 shrink-0 text-sky-600">${ICON.info(15)}</span>
       <div>
-        <p class="text-[11px] font-bold text-sky-900">Mengikuti mockup PRAMANA</p>
+        <p class="text-[11px] font-bold text-sky-900">Mengikuti mockup GO</p>
         <p class="mt-1 text-[10px] leading-relaxed text-sky-800">
           Layar berlatar marun mengikuti <code class="font-mono">mockup/src/screens/Login.jsx</code>;
           layar lanjutan memakai pola putih + header seperti <code class="font-mono">VerifikasiOtp.jsx</code>.
@@ -760,7 +895,7 @@ fs.writeFileSync(
     <p class="mt-6 text-[10.5px] leading-relaxed text-zinc-400">
       Palet marun <code class="font-mono">#7A1F1F</code> · emas <code class="font-mono">#F5C518</code>.
       Ikon Lucide inline, tanpa emoji. Seluruh teks Bahasa Indonesia, menyapa "Sedulur".
-      Mode gelap sengaja tidak dipakai — mockup PRAMANA hanya punya mode terang.
+      Mode gelap sengaja tidak dipakai — mockup GO hanya punya mode terang.
     </p>
   </div>
 </body>
