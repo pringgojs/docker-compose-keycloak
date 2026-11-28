@@ -71,4 +71,13 @@ COPY themes/hari-pahlawan-2026 /opt/keycloak/themes/hari-pahlawan-2026
 # (bukan lagi asn-v2).
 COPY themes/kisara /opt/keycloak/themes/kisara
 
+# kisara-v2 (28 Nov 2026): kisara + panel "Ekosistem Kisara" di kiri layar
+# lebar (Kisara Mail, Portal ASN, Akun Kisara, Workspace, PDF) dengan kartu
+# info per layanan. Kartu masuk tetap utuh dan dimuatkan ke layar pendek oleh
+# js/ecosystem.js. Hanya folder login yang disalin: preview/ (mockup) dan
+# tailwind.config.js tidak perlu ada di image. Regenerasi CSS:
+# npm run build:kisara-v2. Theme kisara TIDAK diubah, jadi kembali = pilih
+# kisara lagi di Realm settings -> Themes.
+COPY themes/kisara-v2/login /opt/keycloak/themes/kisara-v2/login
+
 RUN /opt/keycloak/bin/kc.sh build
