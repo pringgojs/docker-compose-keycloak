@@ -26,7 +26,12 @@ RUN rm -rf /opt/keycloak/providers/*
 # atribut simas_* (OPD, unit, jabatan) dari /pegawai/ SIMAS Hebat di SETIAP
 # login, termasuk passkey. Harus dinyalakan per realm: Realm settings →
 # Events → Event listeners → simas-profile-sync.
-COPY simashebat-authenticator-2.4.0.jar /opt/keycloak/providers/
+# 2.5.0 (6 Des 2026): akun peninjau toko aplikasi (Google Play, aplikasi
+# Kisara). Authenticator kini punya konfigurasi "Akun peninjau" per eksekusi:
+# username di daftar itu YANG JUGA memegang realm role kisara-store-reviewer
+# masuk dengan sandi lokal Keycloak (tidak ke SIMAS Hebat) dan OTP dilewati.
+# Tanpa konfigurasi = perilaku 2.4.0. Keputusan D-15 rencana Kisara mobile.
+COPY simashebat-authenticator-2.5.0.jar /opt/keycloak/providers/
 COPY themes/modern /opt/keycloak/themes/modern
 COPY themes/anomic /opt/keycloak/themes/anomic
 # asn-v2: theme login PROD, di-port untuk Fase 4 passkey — tambah tombol "Login
