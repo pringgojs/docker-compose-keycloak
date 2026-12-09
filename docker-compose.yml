@@ -57,6 +57,13 @@ services:
       # Satu node: cache lokal, tanpa mencari node lain (mode produksi).
       KC_CACHE: local
 
+      # File vault (simashebat-authenticator 2.6.0): secrets referenced as
+      # ${vault.<key>} in authenticator configs are read from
+      # ./vault/<realm>_<key> (owner uid 1000, mode 0400, never in git), so they
+      # do not appear in the admin REST API or realm exports.
+      KC_VAULT: file
+      KC_VAULT_DIR: /opt/keycloak/vault
+
       # Keycloak 26: KEYCLOAK_ADMIN/PASSWORD (untuk bootstrap admin awal)
       # di-rename → KC_BOOTSTRAP_ADMIN_USERNAME/PASSWORD. Yang lama masih
       # jalan dengan warning; pakai nama baru supaya bersih. Hanya dipakai
@@ -84,6 +91,8 @@ services:
     # untuk diakses dari internet. Konfigurasi hostname, proxy, dan HTTP di
     # atas sudah memenuhi syarat `start`. Mundur: kembalikan ke start-dev.
     command: start
+    volumes:
+      - ./vault:/opt/keycloak/vault:ro
     depends_on:
       - postgres
     ports:
