@@ -31,7 +31,14 @@ RUN rm -rf /opt/keycloak/providers/*
 # username di daftar itu YANG JUGA memegang realm role kisara-store-reviewer
 # masuk dengan sandi lokal Keycloak (tidak ke SIMAS Hebat) dan OTP dilewati.
 # Tanpa konfigurasi = perilaku 2.4.0. Keputusan D-15 rencana Kisara mobile.
-COPY simashebat-authenticator-2.5.0.jar /opt/keycloak/providers/
+# 2.6.0 (9 Des 2026): persetujuan masuk lewat aplikasi Kisara (FR-27, Alur H).
+# Authenticator baru "Kisara - Persetujuan masuk lewat aplikasi"
+# (kisara-login-approval), dipasang REQUIRED setelah SimasHebat dan sebelum
+# subflow OTP. Butuh halaman login-approval.ftl di theme login realm (ada di
+# kisara, kisara-v2, asn-v2, agustusan-2026, sumpah-pemuda-2026,
+# hari-pahlawan-2026; BELUM di modern/anomic). Konfigurasi URL + token kosong
+# atau eksekusi belum dipasang = perilaku 2.5.0.
+COPY simashebat-authenticator-2.6.0.jar /opt/keycloak/providers/
 COPY themes/modern /opt/keycloak/themes/modern
 COPY themes/anomic /opt/keycloak/themes/anomic
 # asn-v2: theme login PROD, di-port untuk Fase 4 passkey — tambah tombol "Login
