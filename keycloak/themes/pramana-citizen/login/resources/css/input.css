@@ -19,30 +19,40 @@
    ============================================================================= */
 
 /* -----------------------------------------------------------------------------
-   FONT — belum di-bundle.
+   FONT — Plus Jakarta Sans, di-bundle lokal (11 Des 2026).
 
-   Design system menetapkan Plus Jakarta Sans (12-design-system 2.1), tetapi
-   berkas fontnya belum ada di repo dan TIDAK diambil dari Google Fonts CDN:
-   halaman ini harus tetap utuh di jaringan lambat, dan permintaan ke pihak
-   ketiga pada halaman login pemerintah sebaiknya dihindari.
+   Design system menetapkan Plus Jakarta Sans (12-design-system 2.1), dan
+   aplikasi GO memakainya. Tanpa ini halaman ubah profil dan halaman lanjutan
+   lain tampil dengan Roboto peramban — terbaca "bukan GO" begitu warga
+   berpindah dari aplikasi ke Custom Tab.
 
-   Sementara memakai font sistem. Sengaja TIDAK menulis @font-face ke berkas
-   yang belum ada — browser akan diam-diam jatuh ke fallback, sehingga preview
-   tampak benar padahal fontnya bukan yang dimaksud.
+   TIDAK dari Google Fonts CDN: halaman ini harus utuh di jaringan lambat, dan
+   permintaan ke pihak ketiga pada halaman login pemerintah dihindari.
 
-   Untuk memakai Plus Jakarta Sans:
-     1. Taruh PlusJakartaSans-{Medium,ExtraBold}.woff2 di resources/fonts/
-     2. Aktifkan @font-face di bawah
-     3. npm run build:pramana
-
-   Dua bobot cukup (500 & 800) supaya unduhannya kecil — warga di wilayah
-   bersinyal lemah justru yang paling membutuhkan halaman ini.
-
+   Berkasnya woff2 yang DIPANGKAS ke Latin + tanda baca umum (pyftsubset dari
+   mobile/assets/fonts, ~21 KB per bobot). Empat bobot karena halaman memakai
+   font-normal, -semibold, -bold, dan -extrabold; peramban hanya mengunduh
+   bobot yang benar-benar dipakai halaman. Lisensi: resources/fonts/OFL.txt.
+----------------------------------------------------------------------------- */
 @layer base {
   @font-face {
     font-family: "Plus Jakarta Sans";
-    src: url("../fonts/PlusJakartaSans-Medium.woff2") format("woff2");
-    font-weight: 500;
+    src: url("../fonts/PlusJakartaSans-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fonts/PlusJakartaSans-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fonts/PlusJakartaSans-Bold.woff2") format("woff2");
+    font-weight: 700;
     font-style: normal;
     font-display: swap;
   }
@@ -54,7 +64,6 @@
     font-display: swap;
   }
 }
------------------------------------------------------------------------------ */
 
 @layer components {
   /* --- Kolom isian dengan ikon kiri -------------------------------------- *

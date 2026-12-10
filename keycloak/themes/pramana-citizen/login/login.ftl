@@ -34,16 +34,25 @@
   dan catatan privasi (bodyClass pramana-google, latar putih).
 
   Form email/kata sandi TIDAK dihapus, hanya tidak dipakai, dan kembali
-  muncul otomatis pada dua keadaan. Keduanya jaring pengaman, bukan sisa:
+  muncul otomatis bila DAFTAR IdP KOSONG. Dua keadaan yang membuatnya kosong,
+  keduanya jaring pengaman, bukan sisa:
   1. Realm belum punya identity provider. Tanpa form, tidak ada jalan masuk
      sama sekali.
-  2. Keycloak sedang meminta warga MEMBUKTIKAN akun lamanya
-     (auth.showUsername() / usernameHidden). Ini terjadi saat warga yang
-     dulu mendaftar dengan email+kata sandi pertama kali masuk lewat Google:
-     first-broker-login meminta kata sandi lama sebelum menautkan. Kalau form
-     disembunyikan di titik ini, warga lama terkunci di luar akunnya sendiri.
+  2. Warga lama (dulu mendaftar dengan email+kata sandi) pertama kali masuk
+     lewat Google: first-broker-login meminta kata sandi lamanya sebelum
+     menautkan. Di titik ini Keycloak 26.8 hanya mendaftar IdP yang SUDAH
+     tertaut ke akunnya dan mengecualikan IdP yang sedang ditautkan
+     (IdentityProviderBean: currentUser → getFederatedIdentityProviders,
+     existingIDP) — akun berkata-sandi-saja mendapat daftar kosong.
+
+  ⚠️ DULU (15 Nov) syaratnya juga `!auth.showUsername()`, dan itu keliru:
+  saat Keycloak meminta warga Google MEMBUKTIKAN ULANG akunnya (mis. ubah
+  profil dari aplikasi, kc_action=UPDATE_PROFILE), username tampil, form
+  marun muncul, dan warga Google — yang tidak punya kata sandi — terkunci di
+  form yang tidak dapat diisinya. Daftar IdP pada keadaan itu berisi Google
+  (tertaut ke akunnya), jadi cukup daftar itu yang menentukan.
 -->
-<#assign googleOnly = (social?? && social.providers?has_content) && !usernameHidden?? && !(auth?has_content && auth.showUsername())>
+<#assign googleOnly = (social?? && social.providers?has_content)>
 <#-- displayInfo=true wajib pada mode email: tanpa itu blok "info" — tautan
      "Daftar sekarang" — tidak pernah dirender template. -->
 <@layout.registrationLayout bodyClass=googleOnly?then("pramana-google", "pramana-marun") displayMessage=!messagesPerField.existsError('username','password') displayInfo=!googleOnly; section>

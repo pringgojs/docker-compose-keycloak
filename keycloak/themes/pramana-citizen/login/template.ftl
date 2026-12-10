@@ -113,7 +113,24 @@
         </div>
         <h1 id="kc-page-title" class="mt-5 text-2xl font-extrabold tracking-tight text-zinc-900 [@media(max-height:640px)]:mt-3 [@media(max-height:640px)]:text-xl">${msg("goAppName")}</h1>
         <p class="mt-1 text-[11px] font-semibold text-marun-700">${msg("goTagline")}</p>
-        <p class="mt-5 max-w-60 text-[11px] leading-relaxed text-zinc-500 [@media(max-height:640px)]:mt-2">${msg("goSubtitle")}</p>
+        <#--
+          Membuktikan ulang akun (mis. ubah profil dari aplikasi): Keycloak
+          sudah tahu siapa warganya. Kalimat sambutan diganti keterangan akun
+          yang dikonfirmasi, beserta jalan keluar bila itu bukan akunnya —
+          sama dengan header halaman lanjutan, hanya dalam palet putih.
+        -->
+        <#if auth?has_content && auth.showUsername() && !auth.showResetCredentials()>
+          <p class="mt-5 max-w-64 text-[11px] leading-relaxed text-zinc-500 [@media(max-height:640px)]:mt-2">${msg("goReauthNote")}</p>
+          <div id="kc-username" class="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-zinc-700">
+            <label id="kc-attempted-username">${auth.attemptedUsername}</label>
+            <a id="reset-login" href="${url.loginRestartFlowUrl}" aria-label="${msg('restartLoginTooltip')}"
+               title="${msg('restartLoginTooltip')}" class="inline-flex text-zinc-400 transition hover:text-marun-700">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </a>
+          </div>
+        <#else>
+          <p class="mt-5 max-w-60 text-[11px] leading-relaxed text-zinc-500 [@media(max-height:640px)]:mt-2">${msg("goSubtitle")}</p>
+        </#if>
       </div>
 
       <#-- Aksi + catatan privasi: selalu di dalam layar. -->
